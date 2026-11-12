@@ -167,7 +167,18 @@ existen casos en los que necesitamos mas exclusividad en la *anotacion de tipos*
 - dic[str,float]-> diccionario donde las claves son cadenas de texto y los valores son flotantes/decimales
 
 + **multiples**
+
 en el caso que queramos indicar de un  determinado parametro ouede ser de un `tipo o de otro` tenemos que especificarlo usando el operador `|`
 - tuple|dict-> puede ser dato de tipo tupla o diccionario
 - list[str|int]-> lista cuyos elementos pueden ser cadena de texto o enteros
-- dict[str|float|int]-> diccionario cuya clave puede ser texto,decimnal o entero, y valor lo mismo.
+- dict[str|float|int]-> diccionario cuya clave puede ser texto,decimnal o entero, y valor lo mismo. 
+
+## Closure
+una `closure` o `clausar` son funciones que establecen una funcion interior, o retornan una funcion estas funciones se caracterisan poor recordar el valor que se les pasa.
+```py
+def multiplicando(n)
+    def multiplicador
+        return n*m
+    return multiplicador
+
+```
