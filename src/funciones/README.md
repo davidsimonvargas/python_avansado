@@ -171,7 +171,7 @@ existen casos en los que necesitamos mas exclusividad en la *anotacion de tipos*
 en el caso que queramos indicar de un  determinado parametro ouede ser de un `tipo o de otro` tenemos que especificarlo usando el operador `|`
 - tuple|dict-> puede ser dato de tipo tupla o diccionario
 - list[str|int]-> lista cuyos elementos pueden ser cadena de texto o enteros
-- dict[str|float|int]-> diccionario cuya clave puede ser texto,decimnal o entero, y valor lo mismo. 
+- dict[str|float|int]_-> diccionario cuya clave puede ser texto,decimnal o entero, y valor lo mismo. 
 
 ## Closure
 una `closure` o `clausar` son funciones que establecen una funcion interior, o retornan una funcion estas funciones se caracterisan poor recordar el valor que se les pasa.
@@ -182,3 +182,38 @@ def multiplicando(n)
     return multiplicador
 
 ```
+
+## programacion funcional
+
+python ews un lenguaje de programacion multidigma , y uno de sus paradigmas que mejor funcion tienen es la `funcional`.
+python usa, tres `map()` ,`filters()`, `reduce()`, pero nosotros solo usaremos `maps(),filters()`, esta funciones integradas de python sirven para procesar y transformar colecciones de datos(listas, diccionarios)de manera muy eficiente:
+- dict[str|float|int]_-> diccionario cuya clave puede ser texto,decimnal o entero, y valor lo mismo. 
+> [!TIP] importante:
+> las funciones `maps()` y `filters()` persiven 2 parametros primero la funcion a ejecutar y segundo el iterable en el que va a acutar. la funcion que recibe ecomo parametro puede ser normal o puede ser anonima (`lambda()`)
+### 1. map()
+map aplica una funcion especifica a cada uno de los elementos de una coleccion(iterables) y devuelve un nuevo iterable con los resultados
+
+```py
+# de una lista de numeros deseamos calcular, la potencia de cada numero 
+
+## cuando deseamos trabajar con una funcion anonima tenemos que declarar primero la funcion antes de pasarla por parametro. 
+def f(x):
+## una ves creada pasamos la funcion copmo parametro
+    return x**2
+## cuando deseamos trabajar con funciones anonimas usamos lambda dentro del parametro
+map(f,numeros)
+map(lambda x:x**2,numeros)
+
+```
+
+### 2. filter():
+filter pasa cada elemento de una coleccion por una funcion y solo se queda con aquellos elementos donde la fuincion devuelva true (es decir filtra los datos en una condicon)
+```py
+# imagina que tienes una lista de numeros y solo quieres quedarte con los numeros pares.
+
+numeros:list[int]=[2,7,8,20,4,3,9,12,11,16,17]
+filter(lambdan:x % 2 == 0)
+```
+
+>[!WARNING] Nota importante:
+Tanto `map()` como `fliter()` devuelven listas directamente, sino iteradores, esto es para ahorrar memoria(evaluacion perezosa o lazy evaluation), si quieres ver el resultado como una lista tradicional, siempre debes envolver en `list()`.
